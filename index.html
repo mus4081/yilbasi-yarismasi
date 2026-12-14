@@ -2,133 +2,16 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://*.firebaseio.com https://*.firebasedatabase.app; base-uri 'none'">
-<meta name="referrer" content="no-referrer">
-<title>Yılbaşı Yarışması</title>
-<meta name="description" content="10 soruyu bil, skor ağacının tepesine çık. Kendi testini oluşturup arkadaşlarına gönder.">
-<meta name="theme-color" content="#0d1b3d">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Yılbaşı Yarışması">
-<meta property="og:description" content="10 soruyu bil, skor ağacının tepesine çık. Kendi testini oluşturup arkadaşlarına gönder.">
-<meta property="og:image" content="https://mus4081.github.io/yilbasi-yarismasi/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 4l13 30 33 3-25 22 8 33-29-18-29 18 8-33L4 37l33-3Z' fill='%23ffd45c'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<title>Yılbaşı Yarışması taşındı</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://yilbasi-yarismasi.web.app/">
+<script>
+  // Keep the hash so shared test links (#t=...) still open the right test
+  location.replace("https://yilbasi-yarismasi.web.app/" + location.hash);
+</script>
+<meta http-equiv="refresh" content="0; url=https://yilbasi-yarismasi.web.app/">
 </head>
 <body>
-
-<section id="giris">
-  <h1 id="baslik">Yılbaşı Yarışması</h1>
-  <div id="kasaba"></div>
-  <form class="zemin" id="girisFormu">
-    <label for="isim">Takma adını yaz
-      <input id="isim" maxlength="20" autocomplete="off" placeholder="Örn. Kartanesi">
-    </label>
-    <p class="kucuk">Gerçek ad-soyad yazmana gerek yok.</p>
-    <label class="onay"><input type="checkbox" id="onay"><span id="onayMetni">Takma adımın ve puanımın, bu testin linkine sahip herkese gösterilmesine ve yurt dışındaki sunucularda saklanmasına açık rıza veriyorum. (İsteğe bağlı: işaretlemezsen ağaca eklenmeden oynarsın.)</span></label>
-    <p class="kucuk" id="onayNot" hidden>Bu testte skorun zaten ağaçta, bu yüzden yeni skor eklenmez. Silmek için ağaç ekranında "Skorumu sil"e bas.</p>
-    <p id="uyari" role="alert"></p>
-    <button class="led-buton" id="basla" type="submit">Yarışmaya Başla</button>
-    <div class="satir">
-      <button class="baglanti" type="button" id="agacaBak">Çam ağacını gör</button>
-      <button class="baglanti" type="button" data-gizlilik>Gizlilik metni</button>
-      <a class="baglanti" id="anaTest" href="#" hidden>Ana yarışmaya dön</a>
-      <a class="baglanti" id="bildir" hidden>Uygunsuz mu? Bildir</a>
-    </div>
-  </form>
-</section>
-
-<section id="sorular" hidden>
-  <h2>Yılbaşı Soruları</h2>
-  <div class="duzen">
-    <nav id="numaralar" aria-label="Sorular"></nav>
-    <div>
-      <div class="kart">
-        <p id="soruMetni"></p>
-        <div id="secenekler"></div>
-        <input id="yaziCevap" type="text" maxlength="60" autocomplete="off" placeholder="Cevabını yaz…" aria-label="Cevabın" hidden>
-        <div id="dilekAlani" hidden>
-          <textarea id="dilek" maxlength="500" rows="3" placeholder="Yeni yılda benim için dileğin…" aria-label="Yeni yıl dileğin"></textarea>
-          <label class="onay"><input type="checkbox" id="dilekOnay"><span>Dileğimin ve 9. soruya yazdığım cevabın takma adımla birlikte yalnızca site sahibine iletilmesine ve yurt dışındaki sunucuda saklanmasına açık rıza veriyorum.</span></label>
-        </div>
-        <div class="gezinme">
-          <button type="button" id="onceki">← Önceki</button>
-          <button type="button" id="sonraki">Sonraki →</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="alt">
-    <span id="eksik" role="alert"></span>
-    <button class="led-buton" id="bitir" type="button">Bitir</button>
-  </div>
-</section>
-
-<section id="sonuc" hidden>
-  <h2 id="sonucBaslik">Skor Ağacı</h2>
-  <p id="puanYazi"></p>
-  <p id="durum" role="status"></p>
-  <div id="agacAlani"><div id="agac"></div></div>
-  <div class="hediyeler">
-    <div id="hediyeKutulari" style="width:100%;display:flex;justify-content:center"></div>
-    <p id="demo" hidden>Deneme modu: skorlar şimdilik yalnızca bu cihazda görünür.</p>
-    <button type="button" class="led-buton" id="testOlustur">Kendi testini oluştur</button>
-    <div class="satir">
-      <button type="button" class="ikincil" id="testiPaylas" hidden>Testimin linki</button>
-      <button type="button" class="ikincil" id="skorSil" hidden>Skorumu sil</button>
-      <button type="button" class="ikincil" id="testSil" hidden>Testimi sil</button>
-      <button type="button" class="ikincil" id="dilekSil" hidden>Dileğimi ve cevabımı sil</button>
-      <button type="button" class="ikincil" id="anaSayfa">Ana sayfaya dön</button>
-      <button type="button" class="baglanti" data-gizlilik>Gizlilik metni</button>
-    </div>
-  </div>
-</section>
-
-<section id="olustur" hidden>
-  <h2>Kendi Testini Oluştur</h2>
-  <form id="testFormu" novalidate>
-    <div class="kutu">
-      <label for="testAdi"><b>Testinin adı</b></label>
-      <input type="text" id="testAdi" maxlength="40" placeholder="Örn. Kartanesi'nin yılbaşı testi">
-      <span>10 soruyu ve 4 şıkkı yaz, doğru şıkkın yanındaki yuvarlağı işaretle. Telefon, adres, soyadı gibi kişisel bilgi yazma: linke sahip herkes soruları ve cevapları görebilir.</span>
-    </div>
-    <div id="soruAlanlari" style="display:flex;flex-direction:column;gap:16px"></div>
-    <label class="onay" style="align-self:center"><input type="checkbox" id="testOnay"><span>Testimin, linke sahip herkese gösterilmesine ve yurt dışındaki sunucularda saklanmasına açık rıza veriyorum.</span></label>
-    <p id="formUyari" role="alert"></p>
-    <button class="led-buton" id="yayinla" type="submit">Testi Oluştur</button>
-  </form>
-  <div id="paylas" hidden>
-    <div class="kutu">
-      <b>Testin hazır. Bu linki arkadaşlarına gönder:</b>
-      <input id="link" type="text" readonly aria-label="Test linki">
-      <div class="satir">
-        <button type="button" class="ikincil" id="kopyala">Linki kopyala</button>
-        <a class="ikincil" id="testeGit" style="text-decoration:none">Teste git</a>
-      </div>
-      <span id="paylasNot" role="status"></span>
-    </div>
-  </div>
-  <div class="satir"><button type="button" class="ikincil" id="vazgec">Geri dön</button><button type="button" class="baglanti" data-gizlilik>Gizlilik metni</button></div>
-</section>
-
-<dialog id="gizlilik">
-  <h2 style="color:#14264a;text-shadow:none">Gizlilik (Aydınlatma) Metni</h2>
-  <h3>Veri sorumlusu</h3><p><span data-sorumlu></span>. İletişim: <span data-iletisim></span></p>
-  <h3>Hangi veriler işlenir?</h3><p>Yazdığın takma ad, puanın, kayıt zamanı, istersen bıraktığın yeni yıl dileği, yazarak verdiğin cevaplar ve oluşturursan testinin adı ile soruları. Sunucu sağlayıcıları (Google Firebase ve sitenin barındırıldığı GitHub) bağlantı sırasında IP adresi gibi teknik bilgileri işleyebilir.</p>
-  <h3>Amaç ve hukuki sebep</h3><p>Skor ağacını ve paylaştığın testi göstermek. Takma ad, puan ve test içeriği açık rızana dayanarak kaydedilir.</p>
-  <h3>Kimler görür, nereye aktarılır?</h3><p>Ana yarışmanın ağacını siteyi açan herkes, özel testleri linke sahip herkes görür. Yeni yıl dileğini ve yazarak verdiğin cevabı siteyi kullananlar göremez; onu yalnızca site sahibi okur. Veriler yurt dışında bulunan Google Firebase sunucularında saklanır.</p>
-  <h3>Ne kadar saklanır?</h3><p>En geç <span data-silme></span> tarihinde silinir. Daha önce kendin de silebilirsin.</p>
-  <h3>Tarayıcında tutulanlar</h3><p>Çerez, reklam ve izleme aracı yoktur. Kaydını silebilmen için gereken anahtar ve yarım kalan test taslağın yalnızca kendi tarayıcında saklanır.</p>
-  <h3>18 yaş altı</h3><p>18 yaşından küçükseniz kişisel verinizi paylaşan seçenekleri velinizin bilgisi ve onayıyla işaretleyin. Onay kutusunu işaretlemeden de yarışmaya katılabilirsiniz.</p>
-  <h3>Hakların</h3><p>6698 sayılı Kanun'un 11. maddesi uyarınca verilerin hakkında bilgi isteme, düzeltilmesini veya silinmesini talep etme ve rızanı geri alma hakkın vardır. "Skorumu sil", "Testimi sil" ve "Dileğimi ve cevabımı sil" düğmelerini bu tarayıcıdan kullanabilirsin. Tarayıcı verisi silindiyse ya da başka bir talebin varsa yukarıdaki iletişim adresine yazabilirsin.</p>
-  <form method="dialog"><button class="ikincil">Kapat</button></form>
-</dialog>
-
-<canvas class="kaplama" id="kar" aria-hidden="true"></canvas>
-<canvas class="kaplama" id="konfeti" aria-hidden="true"></canvas>
-
-<script src="ayarlar.js"></script>
-<script src="app.js"></script>
+<p>Site taşındı: <a href="https://yilbasi-yarismasi.web.app/">yilbasi-yarismasi.web.app</a></p>
 </body>
 </html>
