@@ -1,0 +1,99 @@
+{
+  "rules": {
+    "testler": {
+      "$t": {
+        ".read": "$t.matches(/^[a-f0-9]{24}$/)",
+        ".write": "$t.matches(/^[a-f0-9]{24}$/) && ((!data.exists() && newData.exists() && !root.child('anahtarlar').child($t).child('_test').exists() && newData.parent().parent().child('anahtarlar').child($t).child('_test').exists()) || (data.exists() && !newData.exists() && newData.parent().parent().child('anahtarlar').child($t).child('_test').val() === 'sil:' + root.child('anahtarlar').child($t).child('_test').val()))",
+        ".validate": "newData.hasChildren(['baslik','sorular','zaman'])",
+        "baslik": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+        },
+        "zaman": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 300000"
+        },
+        "sorular": {
+          ".validate": "newData.hasChildren(['0','1','2','3','4','5','6','7','8','9'])",
+          "$i": {
+            ".validate": "$i.matches(/^[0-9]$/) && newData.hasChildren(['soru','siklar','dogru'])",
+            "soru": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+            },
+            "siklar": {
+              ".validate": "newData.hasChildren(['0','1','2','3'])",
+              "$j": {
+                ".validate": "$j.matches(/^[0-3]$/) && newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+              }
+            },
+            "dogru": {
+              ".validate": "newData.val() === 0 || newData.val() === 1 || newData.val() === 2 || newData.val() === 3"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "skorlar": {
+      "$t": {
+        ".read": "$t === 'ana' || $t.matches(/^[a-f0-9]{24}$/)",
+        ".write": "!newData.exists() && newData.parent().parent().child('anahtarlar').child($t).child('_test').val() === 'sil:' + root.child('anahtarlar').child($t).child('_test').val()",
+        "$s": {
+          ".write": "$s.matches(/^[a-f0-9]{24}$/) && ((!data.exists() && newData.exists() && ($t === 'ana' || root.child('testler').child($t).exists()) && !root.child('anahtarlar').child($t).child($s).exists() && newData.parent().parent().parent().child('anahtarlar').child($t).child($s).exists()) || (data.exists() && !newData.exists() && newData.parent().parent().parent().child('anahtarlar').child($t).child($s).val() === 'sil:' + root.child('anahtarlar').child($t).child($s).val()))",
+          ".validate": "newData.hasChildren(['ad','puan','zaman'])",
+          "ad": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+          },
+          "puan": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10"
+          },
+          "zaman": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 300000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        ".indexOn": [
+          "puan"
+        ]
+      }
+    },
+    "anahtarlar": {
+      "$t": {
+        "$s": {
+          ".write": "(!data.exists() && newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/) && ($s === '_test' ? newData.parent().parent().parent().child('testler').child($t).exists() : newData.parent().parent().parent().child('skorlar').child($t).child($s).exists())) || (data.exists() && newData.val() === 'sil:' + data.val())"
+        }
+      }
+    },
+    "dilekler": {
+      "$d": {
+        ".write": "$d.matches(/^[a-f0-9]{24}$/) && ((!data.exists() && newData.exists() && !root.child('dilekAnahtar').child($d).exists() && newData.parent().parent().child('dilekAnahtar').child($d).exists()) || (data.exists() && !newData.exists() && newData.parent().parent().child('dilekAnahtar').child($d).val() === 'sil:' + root.child('dilekAnahtar').child($d).val()))",
+        ".validate": "newData.hasChildren(['ad','zaman']) && (newData.hasChild('metin') || newData.hasChild('huy'))",
+        "ad": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+        },
+        "metin": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 500"
+        },
+        "zaman": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 300000"
+        },
+        "$other": {
+          ".validate": false
+        },
+        "huy": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+        }
+      }
+    },
+    "dilekAnahtar": {
+      "$d": {
+        ".write": "(!data.exists() && newData.isString() && newData.val().matches(/^[a-f0-9]{32}$/) && newData.parent().parent().child('dilekler').child($d).exists()) || (data.exists() && newData.val() === 'sil:' + data.val())"
+      }
+    }
+  }
+}
